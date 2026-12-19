@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>lowstruct</title><meta name="description" content="A small, strict configuration file format, with parsers in C, Node.js and Python that pass one conformance suite."><link rel="alternate" hreflang="ko" href="../ko/index.html"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../assets/kit/v1/doc.css'"><link rel="stylesheet" href="/kit/v1/home.css" onerror="this.onerror=null;this.href='../assets/kit/v1/home.css'"><script>(function(){try{var L=localStorage,o='';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();try{var L=localStorage,s=JSON.parse(L.getItem('doc-read')||'{}');s.lang='en';L.setItem('doc-read',JSON.stringify(s));}catch(e){}</script></head>
+<body class="home"><div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="Menu" title="Menu">☰</button> <a class="back" href="https://rubidus-api.github.io/" title="Back">← <span class="lbl">Back</span></a> <span class="place"><strong>lowstruct</strong></span><span class="bar-nav"><span class="nb prev off" aria-hidden="true">‹ <span class="lbl">Prev</span></span><a class="nb toc" href="../en/manual/index.html"><span class="lbl">TOC</span></a><span class="nb next off" aria-hidden="true"><span class="lbl">Next</span> ›</span></span></div><div id="here-panel" class="here-panel" hidden></div>
+<main id="content" class="home-main"><header class="home-head"><h1>lowstruct</h1><p class="what">A small, strict configuration file format, with parsers in C, Node.js and Python that pass one conformance suite.</p><p class="pitch">Statements of names, values, and a full stop — no equals signs, brackets, or commas. Every value keeps its literal kind, keys appear once, and every rejection names a stable code, line, and column.</p><nav class="links"><a class="primary" href="https://github.com/rubidus-api/lowstruct/releases/latest">Download</a><a href="https://github.com/rubidus-api/lowstruct">GitHub</a><a href="../en/manual/index.html">Manual</a><a href="https://github.com/rubidus-api/lowstruct/releases/download/v0.0.1/lowstruct-0.0.1-en-manual.pdf">Manual (PDF)</a></nav></header>
+<section id="background"><h2>Background</h2><p>A configuration file (.lows) is a list of statements: names, then values, then a full stop — no equals signs, brackets or commas. Every value keeps its literal kind, a key is written exactly once, backslashes mean only what a closed escape set says, and every rejection names a stable code, a line and a column.</p><p>The C library is built on proven_c_lib and ships static and shared builds for Linux and Windows (a DLL included); the Node.js and Python packages have no dependencies. The specification and the manual are published in both languages.</p></section><section id="features"><h2>Features</h2><div class="features"><article class="feature wide"><h3>Minimal, unambiguous syntax</h3><p>Read the <a href="../en/manual/manual-guide.html">guide</a> or the <a href="../en/manual/ref-spec.html">specification</a>.</p><pre class="sample"><code class="language-text">server.host &quot;127.0.0.1&quot;.
+server.port 8080.
+server.tls true.</code></pre></article></div></section>
+<footer id="license" class="home-foot"><a href="https://github.com/rubidus-api/lowstruct/blob/main/LICENSE">MIT License</a> &middot; &copy; 2026 rubidus-api &middot; Contact: rubidus [at] gmail.com &middot; v0.0.1</footer></main><script type="application/json" id="doc-data">{"lang": "en", "other": "../ko/index.html", "ver": "v0.0.1", "toc_full": "", "pdf": "https://github.com/rubidus-api/lowstruct/releases/download/v0.0.1/lowstruct-0.0.1-en-manual.pdf", "repo": "https://github.com/rubidus-api/lowstruct", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api?tab=repositories", "t_repo": "lowstruct on GitHub", "t_home": "rubidus-api.github.io - all projects", "t_repos": "github.com/rubidus-api - all repositories", "links": [], "colors": false, "search_none": "Nothing found"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>

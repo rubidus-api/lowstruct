@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 lowstruct 파일 쓰기 — lowstruct 매뉴얼</title><link rel="alternate" hreflang="en" href="../../en/manual/manual-guide.html"><link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><style>@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-italic.woff2") format("woff2");
+  font-weight:400; font-style:italic; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Serif"; src:url("../../fonts/serif-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap;
+  unicode-range:U+0000-024F,U+2000-206F,U+20A0-20BF,U+2100-21FF,U+2190-2BFF; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Sans"; src:url("../../fonts/sans-kr-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono"; src:url("../../fonts/mono-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en.woff2") format("woff2");
+  font-weight:400; font-style:normal; font-display:swap; }
+@font-face { font-family:"Doc Mono En"; src:url("../../fonts/mono-en-bold.woff2") format("woff2");
+  font-weight:700; font-style:normal; font-display:swap; }
+</style><link rel="stylesheet" href="/kit/v1/doc.css" onerror="this.onerror=null;this.href='../../assets/kit/v1/doc.css'">
+<script>(function(){try{var L=localStorage,o='lows-read';if(o&&o!=='doc-read'&&L.getItem(o)!==null&&L.getItem('doc-read')===null){var v=JSON.parse(L.getItem(o)||'{}');delete v.width;L.setItem('doc-read',JSON.stringify(v));L.removeItem(o);}var s=JSON.parse(L.getItem('doc-read')||'{}');var r=document.documentElement;if(s.theme&&s.theme!=='auto')r.setAttribute('data-theme',s.theme);if(s.fg)r.style.setProperty('--fg',s.fg);if(s.bg)r.style.setProperty('--bg',s.bg);if(s.link)r.style.setProperty('--link',s.link);if(s.width==='fit')r.setAttribute('data-measure','fit');if(s.layout==='desktop'||s.layout==='mobile')r.setAttribute('data-layout',s.layout);if(s.layout==='desktop'){var m=document.querySelector('meta[name=viewport]');if(m)m.setAttribute('content','width=1100');}}catch(e){}})();</script></head>
+<body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
+<div class="bar"><button class="menu-btn" id="set-open" type="button" aria-expanded="false" aria-controls="here-panel" aria-label="메뉴" title="메뉴">☰</button><a class="back" href="index.html" title="뒤로">← <span class="lbl">뒤로</span></a><span class="place"><strong><a href="index.html">lowstruct 매뉴얼</a></strong><span class="cur"> › 2장</span></span><span class="bar-nav"><a class="nb prev" href="manual-index.html">‹ <span class="lbl">이전</span></a><a class="nb toc" href="index.html"><span class="lbl">목차</span></a><a class="nb next" href="manual-python.html"><span class="lbl">다음</span> ›</a></span></div><div id="here-panel" class="here-panel" hidden><div class="here-head"><strong>이 장의 차례</strong></div><div class="here-body"><a class="lv3" href="#문장"><span class="tf-no">2.1</span>문장</a><a class="lv3" href="#블록"><span class="tf-no">2.2</span>블록</a><a class="lv3" href="#목록"><span class="tf-no">2.3</span>목록</a><a class="lv3" href="#주석"><span class="tf-no">2.4</span>주석</a><a class="lv3" href="#수"><span class="tf-no">2.5</span>수</a><a class="lv3" href="#문자열"><span class="tf-no">2.6</span>문자열</a><a class="lv4" href="#윈도우-경로"><span class="tf-no"></span>윈도우 경로</a><a class="lv4" href="#여러-줄과-원문"><span class="tf-no"></span>여러 줄과 원문</a><a class="lv4" href="#바이트-문자열과-접두사"><span class="tf-no"></span>바이트 문자열과 접두사</a><a class="lv3" href="#만나게-될-오류"><span class="tf-no">2.7</span>만나게 될 오류</a></div></div>
+<main id="content"><div class="wrap">
+<h2>2 lowstruct 파일 쓰기</h2><p>정본은 영문 매뉴얼이고, 이 문서는 그 번역입니다.</p><p>이 쪽은 예제로 형식을 익히게 합니다. 규칙은 <a href="ref-spec.html">명세</a>가 정합니다.</p><h3 id="문장">2.1 문장<a class="plink" href="#문장" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>문장은 <strong>경로</strong>(이름 하나 이상), 그 <strong>값</strong>(리터럴), 그리고 마침표입니다.</p><pre><code data-lang="lowstruct">title "my-app" .
+server port 8080 .
+server debug false .</code></pre><p>경로는 첫 리터럴에서 끝나므로 <code>=</code> 가 필요 없습니다. 두 <code>server …</code> 문장은 <code>port</code> 와 <code>debug</code> 를 담은 <code>server</code> 가지를 만듭니다.</p><p>이름은 ASCII 영문자·숫자·<code>_</code> 로 이루어지고 영문자나 <code>_</code> 로 시작하며, 대소문자를 가립니다. 예약어는 일곱 개입니다: <code>rem note text do end true false</code>.</p><h3 id="블록">2.2 블록<a class="plink" href="#블록" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p><code>do … end</code> 는 공통 앞부분을 한 번만 쓰게 합니다. 아래 두 파일은 같은 나무를 만듭니다.</p><pre><code data-lang="lowstruct">server do
+  host "0.0.0.0" .
+  tls do
+    cert "a.pem" .
+  end
+end</code></pre><pre><code data-lang="lowstruct">server host "0.0.0.0" .
+server tls cert "a.pem" .</code></pre><p>블록으로 연 경로는 그 블록의 것입니다. 나중에 다시 열 수도, 블록 밖의 평평한 문장으로 더할 수도 없습니다 (<code>E-LOWS-SEALED</code>). <code>server</code> 에 관한 것은 모두 한 자리에 있습니다. 블록은 64 겹까지 겹칩니다.</p><p>같은 종류가 여럿이면 각각 이름을 붙입니다.</p><pre><code data-lang="lowstruct">remote origin do
+  url "https://example.invalid/r.git" .
+end
+remote backup do
+  url "https://example.invalid/b.git" .
+end</code></pre><h3 id="목록">2.3 목록<a class="plink" href="#목록" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>값이 여럿이면 목록입니다. 괄호도 쉼표도 없습니다. 긴 목록은 여러 줄에 걸쳐 써도 되고, 마침표가 끝을 정합니다.</p><pre><code data-lang="lowstruct">ports 80 443 8443 .
+allow
+  "198.51.100.0/24"
+  "203.0.113.0/24"
+  .</code></pre><p>한 문장의 값은 모두 한 종류입니다. <code>1 2.0</code> 은 정수와 부동소수가 섞여서 거부됩니다. 값이 없는 문장(<code>feature_x .</code>)은 빈 목록이며, 그 키가 있다는 표시입니다.</p><p>키는 한 번만 씁니다. 같은 문장을 되풀이하면 목록이 되는 것이 아니라 오류입니다(<code>E-LOWS-DUP</code>).</p><h3 id="주석">2.4 주석<a class="plink" href="#주석" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><pre><code data-lang="lowstruct">rem 주석은 줄 끝까지입니다
+port 8080 .   rem 문장 뒤에도 됩니다
+
+note END
+여러 줄 주석입니다.
+END 만 있는 줄까지는 무엇을 써도 됩니다.
+END</code></pre><h3 id="수">2.5 수<a class="plink" href="#수" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><figure class="tbl"><div class="tblwrap"><table><tr><th>적는 것</th><th>뜻</th></tr><tr><td><code>42</code> <code>-​5</code> <code>+5</code> <code>1_​000_​000</code></td><td>십진 정수. <code>_</code> 로 자릿수를 나눕니다</td></tr><tr><td><code>0x2A</code> <code>0b101010</code></td><td>십육진·이진 정수</td></tr><tr><td><code>0755</code></td><td>755 — 팔진 표기는 없습니다</td></tr><tr><td><code>1.​5</code> <code>1e3</code> <code>1.​5e-​3</code></td><td>십진 부동소수. 소수점 앞뒤에 숫자가 있어야 합니다</td></tr><tr><td><code>0x1.​8p1</code></td><td>십육진 부동소수(3.0)</td></tr></table></div></figure><p>정수는 −2⁶³ 부터 2⁶⁴−1 까지입니다. 부동소수는 IEEE 754 double 이며 <code>inf</code>·<code>nan</code> 은 없습니다. <code>true</code> 와 <code>false</code> 는 불리언입니다.</p><h3 id="문자열">2.6 문자열<a class="plink" href="#문자열" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p><code>"…"</code> 가 문자열입니다. 한 줄 안에서 닫혀야 합니다. 역슬래시는 닫힌 이스케이프 집합 가운데 하나를 시작합니다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th>이스케이프</th><th>값</th></tr><tr><td><code>\\</code> <code>\​"</code> <code>\​'</code></td><td>역슬래시, 큰따옴표, 작은따옴표</td></tr><tr><td><code>\​n</code> <code>\​t</code> <code>\​r</code> <code>\​0</code> <code>\​a</code> <code>\​b</code> <code>\​f</code> <code>\​v</code></td><td>제어 문자</td></tr><tr><td><code>\​xNN</code></td><td>바이트 하나</td></tr><tr><td><code>\​uXXXX</code> <code>\​UXXXXXXXX</code></td><td>유니코드 코드포인트</td></tr></table></div></figure><p>그 밖의 역슬래시는 오류입니다(<code>E-LOWS-ESCAPE</code>). 잘못 쓴 역슬래시가 조용히 다른 값이 되는 일은 없습니다.</p><h4 id="윈도우-경로">윈도우 경로<a class="plink" href="#윈도우-경로" aria-label="이 절의 주소" title="이 절의 주소">#</a></h4><p>역슬래시는 언제나 두 번 씁니다.</p><pre><code data-lang="lowstruct">windir "C:\\Windows" .
+share "\\\\server\\share" .</code></pre><p><code>"C:\temp"</code> 는 오류가 아닙니다. <code>\t</code> 가 탭 이스케이프이기 때문입니다. 하지만 뜻한 경로도 아닙니다. 역슬래시는 늘 두 번 쓰십시오.</p><h4 id="여러-줄과-원문">여러 줄과 원문<a class="plink" href="#여러-줄과-원문" aria-label="이 절의 주소" title="이 절의 주소">#</a></h4><p><code>text</code> heredoc 은 본문을 적힌 그대로, 이스케이프 없이 담습니다. 태그만 있는 줄에서 끝납니다.</p><pre><code data-lang="lowstruct">banner text END
+Welcome.
+  Indentation and \backslashes stay as they are.
+END
+.</code></pre><p>마지막 본문 줄 뒤의 줄바꿈은 값에 들지 않습니다. heredoc 도 다른 값과 같으므로 문장은 여전히 마침표로 끝납니다.</p><h4 id="바이트-문자열과-접두사">바이트 문자열과 접두사<a class="plink" href="#바이트-문자열과-접두사" aria-label="이 절의 주소" title="이 절의 주소">#</a></h4><p>접두사 없는 <code>"…"</code> 는 <strong>바이트</strong>를 담습니다. <code>"\xE9"</code> 는 유효한 UTF-8 이 아닌 바이트 하나입니다. 라이브러리는 바이트와 함께 UTF-8 텍스트로 푸는 도우미를 줍니다. 접두사 둘이 문자열이 담는 것을 바꿉니다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th>리터럴</th><th>원소</th></tr><tr><td><code>"é"</code></td><td>바이트(2)</td></tr><tr><td><code>u"é"</code></td><td>UTF-16 코드 유닛(1)</td></tr><tr><td><code>U"é"</code></td><td>코드포인트(1)</td></tr></table></div></figure><p><code>'a'</code>, <code>u'é'</code>, <code>U'😀'</code> 같은 문자 리터럴은 같은 종류의 원소를 정확히 하나 담습니다.</p><h3 id="만나게-될-오류">2.7 만나게 될 오류<a class="plink" href="#만나게-될-오류" aria-label="이 절의 주소" title="이 절의 주소">#</a></h3><p>거부할 때는 줄, 열(글자 단위), 코드를 알려 줍니다.</p><figure class="tbl"><div class="tblwrap"><table><tr><th>코드</th><th>흔한 원인</th><th>고치는 법</th></tr><tr><td><code>E-​LOWS-​UNCLOSED</code></td><td>빠진 <code>.</code>, <code>end</code>, 닫는 따옴표, heredoc 태그</td><td>채워 넣습니다</td></tr><tr><td><code>E-​LOWS-​CHARSET</code></td><td>문자열 밖의 <code>=</code>, <code>[</code>, <code>#</code>, <code>,</code> 나 비 ASCII 글자</td><td>lowstruct 는 이것들을 쓰지 않습니다</td></tr><tr><td><code>E-​LOWS-​ESCAPE</code></td><td><code>"\​q"</code>, <code>"\​101"</code>(팔진 없음), 잘못된 <code>\​u</code></td><td>위 표의 이스케이프를 씁니다</td></tr><tr><td><code>E-​LOWS-​NUMBER</code></td><td>숫자 없는 <code>0x</code>, <code>0o7</code>, <code>1__​0</code></td><td>수를 온전히 씁니다</td></tr><tr><td><code>E-​LOWS-​MIX</code></td><td><code>1 "one" .</code> 이나 <code>1 2.​0 .</code></td><td>한 문장에는 한 종류</td></tr><tr><td><code>E-​LOWS-​ORDER</code></td><td><code>a 1 b 2 .</code></td><td>경로마다 문장 하나</td></tr><tr><td><code>E-​LOWS-​DUP</code></td><td>같은 키를 두 번</td><td>한 번만 씁니다</td></tr><tr><td><code>E-​LOWS-​SHAPE</code></td><td><code>a 1 .</code> 과 <code>a b 2 .</code> 을 함께</td><td>키는 값이나 키 가운데 하나만 담습니다</td></tr><tr><td><code>E-​LOWS-​SEALED</code></td><td>블록을 다시 열거나 밖에서 더함</td><td>블록의 키는 블록 안에 둡니다</td></tr><tr><td><code>E-​LOWS-​TAG</code></td><td><code>text</code>·<code>note</code> 를 키로 씀, 잘못된 heredoc 첫 줄</td><td>키 이름을 바꿉니다</td></tr><tr><td><code>E-​LOWS-​BOM</code> · <code>E-​LOWS-​CR</code> · <code>E-​LOWS-​UTF8</code></td><td>파일 인코딩</td><td>BOM 없는 UTF-8, 줄 끝은 LF 나 CRLF 로 저장합니다</td></tr></table></div></figure><p>코드 전체와 각 코드가 가리키는 자리는 명세 5 절에 있습니다.</p>
+<div class="nav"><a href="manual-index.html">← 이전</a><span class="sp"></span><a href="index.html">목차로</a><span class="sp"></span><a href="manual-python.html">다음 →</a></div>
+</div></main>
+<script type="application/json" id="doc-data">{"lang": "ko", "other": "../../en/manual/manual-guide.html", "ver": "v0.0.1", "toc_full": "toc.html", "pdf": "https://github.com/rubidus-api/lowstruct/releases/download/v0.0.1/lowstruct-0.0.1-ko-manual.pdf", "repo": "https://github.com/rubidus-api/lowstruct", "home": "https://rubidus-api.github.io/", "repos": "https://github.com/rubidus-api?tab=repositories", "t_repo": "lowstruct GitHub 저장소", "t_home": "rubidus-api.github.io - 전체 프로젝트", "t_repos": "github.com/rubidus-api - 전체 저장소", "links": [], "colors": true, "search_none": "찾은 항목이 없습니다"}</script><script src="/kit/v1/doc.js" onerror="var s=document.createElement('script');s.src='../../assets/kit/v1/doc.js';document.body.appendChild(s)"></script></body></html>
